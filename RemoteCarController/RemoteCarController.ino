@@ -3,7 +3,6 @@
 #include <WiFi.h>
 #include <WebSocketsServer.h>
 
-
 // --- Motor Pin Definitions ---
 // Motor A control pins (Steering)
 int motor1Pin1 = 27;      // Direction pin 1 for Motor A
@@ -90,7 +89,7 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length
         // TODO: improve and use native method.
         if (msg.charAt(0) == 'P') {
             uint8_t pingCode = msg.substring(comma1 + 1).toInt();
-            String strCode = String(pingCode);
+            String strCode = String(pingCode) + "|" + String(temperatureRead());
             webSocket.sendTXT(num, strCode);
             return;
         }
