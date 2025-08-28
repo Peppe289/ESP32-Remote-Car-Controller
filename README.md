@@ -43,7 +43,16 @@ Power the L298M with a suitable battery for your motors (I used an 8V 8000mAh ba
 3. Connect to the WiFi network `ESP32_Hotspot` (password: `12345678`).
 4. Send WebSocket commands to the ESP32 at port 81. Example command: `A,128,1` (steering motor, speed 128, direction 1).
 
+
+## Application
+
+A dedicated Android application for this project is available here:  
+[ESP32-WiFi-Car-Android on GitHub](https://github.com/Peppe289/ESP32-WiFi-Car-Android)
+
 ## Command Format
+
+Messages sent over the WebSocket must follow this format:
+
 `<motor>,<speed>,<direction>`
 - `motor`: 'A' (steering) or 'B' (traction)
 - `speed`: 0-255 (PWM value)
